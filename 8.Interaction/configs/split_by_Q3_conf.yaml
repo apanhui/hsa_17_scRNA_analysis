@@ -1,0 +1,71 @@
+version : '3.2'
+
+project_id : GHI24110463_sup_32-split_by_Q3
+
+#### step0 ####
+object : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_Q3/obj.Rda
+
+datatype : RNA ## RNA | spatial
+spatial : ~
+
+## Final cells use the intersect of sample$group & cluster$use & cell.use. ##
+sample : 
+    col_name : 'orig.ident'
+    group :
+        ## __ALLSAMPLES__ := one sample as one group respectively | group_name1 : [ sample_name1, sample_name2, ... ]
+        ## if datatype == 'spatial', only support one sample one group
+        Non-Responder : [ BR3, ANR1, BR6, ANR2, ANR3, ANR4, ANR5, ANR6, ANR7 ] 
+        Responder : [ BR1, BR2, BR4, BR5, AR1, AR2, AR3, AR4 ]
+        Post-NR : [ ANR1, ANR2, ANR3, ANR4, ANR5, ANR6, ANR7 ]
+        Post-R : [ AR1, AR2, AR3, AR4 ]
+
+cluster : 
+    col_name : 'seurat_clusters'
+    rename : ~ ## ~ | current_name : new_name
+    use    : ~ ## ~ | [ new_name1, new_name2, ... ]
+
+cell.use : ~ ## ~ | <file> := one cell_id one line
+
+data : 
+    assay : ~ ## ~ : DefaultAssays(obj)
+
+
+#### step1 ####
+CellPhoneDB :
+    database : Homo_sapiens # ~ | Homo_sapiens | Zea_mays | Solanum_lycopersicum | Populus_alba | Oryza_sativa | Arabidopsis_thaliana | Mus_musculus
+                            # Bos_taurus | Capra_hircus | Danio_rerio | Drosophila_melanogaster | Gallus_gallus | Macaca_mulatta | Oryctolagus_cuniculus | Ovis_aries | Penaeus_vannamei | Rattus_norvegicus | Sus_scrofa 
+    db_id_type : ensembl # ensembl | gene_name | hgnc_symbol
+    rename : ~ ## <file> := [current_id]\t[database_genename] | 'name'
+
+    pvalue : 0.05
+
+    select_commun :
+        pairs : ~ ## - [ source1, target1 ] ... | <file> : source1 \t target1
+
+    diff : ## ~ | - [ control, treatment ] # use group_name 
+        - [ Responder, Non-Responder ]
+        - [ Post-R, Post-NR ]
+
+Nichenet :
+    ref : ~ # e.g. /public/Database/pipRef/Homo_sapiens/Ensembl_release100/ref4SingleCell/GRCh38
+    ko  : ~ # ~ | [ ko00000, ... ]
+    cluster_pair : ~ # ~ | <file> := [cluster1]\t[cluster2] | - [ cluster1, cluster2 ]
+
+
+#### step2 ####
+CellChat :
+    database : 'human' # ~ | <db_file> | human | mouse | zebrafish 
+                       # <db_file> : /state/partition1/NASDATA1/pipeline/Toolkit_ycli/GBD2241/cellchat_database_20250311/
+    rename : 'name' ## <file> := [current_id]\t[database_genename] | 'name'
+
+    pvalue : 0.05
+
+    select_commun :
+        pairs : ~ ## - [ source1, target1 ] ... | <file> : source1 \t target1
+        # - [ Tcell, ~ ] ## ~ : all 
+        # - [ ~, Tcell ] 
+
+    diff : ## ~ | - [ control, treatment ] # use group_name 
+        - [ Responder, Non-Responder ]
+        - [ Post-R, Post-NR ]
+

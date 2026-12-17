@@ -1,0 +1,4 @@
+/Bio/bin/perl /state/partition1/NASDATA1/pipeline/SingleCell_Collections/SubPipe/Cell_interaction/v3.2/lib/run_stat_cpdb.pl /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/1.CellPhoneDB/1.sample/sample.list /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/1.CellPhoneDB/1.sample /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/shell/Step1 -p 0.05
+/state/partition1/NASDATA1/pipeline/System_Programs/qsub_sge_monitor/qsub-sge.pl --queue centos7 --interval 2 --convert no --maxjob 10 --resource mf=10G --ppn 1 --reqsub  /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/shell/Step1/run_stat_cpdb.sh >> /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/shell/Step1/run_stat_cpdb.sh.log 2>&1
+
+

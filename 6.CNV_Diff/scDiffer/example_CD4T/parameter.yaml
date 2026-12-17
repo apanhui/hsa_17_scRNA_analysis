@@ -1,0 +1,82 @@
+---
+Enrichment:
+  pack_kegg_map: FALSE
+  run: TRUE
+  type: diff
+FindMarkers:
+  is.pseudobulk: TRUE
+  log2fc: 0.36
+  method: MAST
+  min.exp.logic: OR
+  min.pct.logic: OR
+  min_exp: 0
+  min_pct: 0.1
+  pseudocount.use: 0.00001
+  pvalue: 0.05
+  use.q: false
+GSEA:
+  run: FALSE
+GSVA:
+  run: FALSE
+cell.use: ~
+cluster.use: ~
+cluster_col: ~
+content: 'Homo sapiens ---- 17 scRNA-seq Differ'
+data:
+  assay: ~
+  object: /public2/Web/report/data/191751/report/10X/GHI24110463_std_1/task/tenx120064OtizQk/cluster/obj.Rda
+  ref: /kfs/Database/pipRef/Homo_sapiens/Ensembl_release113/ref4singlecell/Ensembl
+diff_type: no_bulk
+differ:
+  -
+    - Non-Responder
+    - Responder
+  -
+    - Post-NR
+    - Post-R
+differ_name:
+  - Non-Responder-vs-Responder
+  - Post-NR-vs-Post-R
+feature.use: ~
+group:
+  by_sample:
+    Non-Responder:
+      - BR3
+      - ANR1
+      - BR6
+      - ANR2
+      - ANR3
+      - ANR4
+      - ANR5
+      - ANR6
+      - ANR7
+    Post-NR:
+      - ANR1
+      - ANR2
+      - ANR3
+      - ANR4
+      - ANR5
+      - ANR6
+      - ANR7
+    Post-R:
+      - AR1
+      - AR2
+      - AR3
+      - AR4
+    Responder:
+      - BR1
+      - BR2
+      - BR4
+      - BR5
+      - AR1
+      - AR2
+      - AR3
+      - AR4
+plots:
+  top: 5
+project_id: CD4T_V2
+ref_name: Ensembl_release113
+rename_clusters: /public2/Web/report/data/191751/report/10X/GHI24110463_std_1/task/tenx120064OtizQk/cluster.json
+sample_col: ~
+sample_name: []
+version: 4.0

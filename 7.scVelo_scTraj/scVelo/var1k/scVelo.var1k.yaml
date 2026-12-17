@@ -1,0 +1,75 @@
+version : '2.1'
+#==========================#
+#        project info      #
+#==========================#
+project_id  : CD4-Non-Responder-vs-Responder-Var1K ## 项目ID
+assay       : RNA              ## Seurat obj中Aassy
+sample_col  : orig.ident       ## Seurat obj中sample的列名
+cluster_col : seurat_clusters  ## Seurat obj中cluster的列名
+set_ident   : seurat_clusters  ## Seurat obj中Idents的列名
+project_type: 10X              ## 10X/C4 , 10x 或者华大C4
+#===========================#
+#  对样本/亚群等进行重命名  #
+#===========================#
+rename:
+  sample:  ~  ## new_name: old_name  ## 重命名样本
+  cluster: ~  ## new_name: old_name
+#================================#
+#  选择目标样本/亚群/细胞/基因   #
+#================================#
+subset:
+  sample_use: [ "BR1", "BR2", "BR3", "BR4", "BR5", "BR6", "AR1", "AR2", "AR3", "AR4", "ANR1", "ANR2", "ANR3", "ANR4", "ANR5", "ANR6", "ANR7" ]
+  sample_exclude : ~
+  cluster_use: ~
+  cluster_exclude : ~
+  cell_use: ~         ## 细胞集文件
+  cell_exclude: ~
+  feature_use: ~      ## 基因集文件
+  feature_exclude: ~
+
+#===========================#
+#          input file       #
+#===========================#
+ref : /kfs/Database/pipRef/Homo_sapiens/Ensembl_release113/ref4singlecell/Ensembl ## 参考路径
+scRNA_dir   : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/prepare/pipe_out ## scRNAseq流程路径
+object_file : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/1.sup14/CD4/Non-Responder-vs-Responder/obj.Rda ## Seurat obj 文件路径
+splice_file : ~ ## 含有所有样本的splice和unsplice信息的h5ad文件, 流程生成的splice.h5ad
+input_file  : ~ ## scvelo 的输入对象文件，流程生成的Input.h5ad
+
+bam_loom_files : ## 单独填写每个样本的loom/bam文件
+#    sample1 :
+#        path : xxx/pipe/1.cellranger/Samples/sample1/outs/possorted_genome_bam.bam
+#        type : bam
+#        bc   : xxx/pipe/1.cellranger/Samples/sample1/outs/filtered_feature_bc_matrix/barcodes.tsv.gz
+#    sample2 :
+#        path : xxx/pipe/1.cellranger/Stats/asloom/sample2/sample2.loom
+#        type : loom
+
+scTraj_files:   ## 拟时分析结果, 优先级为 dim_file > obj_file
+    scTraj_dir:     ## scTraj流程路径
+    Monocle2:       ## Monocle2的结果文件
+        obj_file: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_14/5.scTraj/CD4/Non-Responder-vs-Responder/var1k/1.trajectory/monocle2/Trajectory.obj.rds ### 2.trajectory/monocle2/Trajectory.retained.obj.rds
+        dim_file: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_14/5.scTraj/CD4/Non-Responder-vs-Responder/var1k/1.trajectory/monocle2/Trajectory.cell.data.xls ### 2.trajectory/monocle2/Trajectory.cell.data.xls
+    Monocle3:
+        obj_file:   ### 2.trajectory/monocle3/cds.ordered.Rds
+        dim_file:   ### 2.trajectory/monocle3/Trajectory.cells.data.xls
+    PAGA:
+        obj_file:   ### 2.trajectory/paga/paga.h5ad
+        dim_file:   ### 2.trajectory/paga/Trajectory.cell.data.xls
+    Slingshot:
+        obj_file:   ### 2.trajectory/slingshot/slingshot.Rds
+        dim_file:   ### 2.trajectory/Trajectory.cells.data.xls
+    CytoTRACE:
+        obj_file:   ### 2.trajectory/cytotrace/cytotrace.Rds
+        dim_file:   ### 2.trajectory/cytotrace/Trajectory.data.xls
+    Other:          ### only accept table file
+
+#==========================#
+#     analysis parameter   #
+#==========================#
+report  : default # all/default/mini ( mini 只输出RNA速率分布图, all进行全套分析)
+analysis: default # deterministic(稳态)/stochastic(随机)/dynamical(动态) /all(三种全部)/default( stochastic + dynamical )
+scvelo_param:
+    reduction: [ umap ]  ## 画图用的reduction [umap, tsne]
+    Preprocess:
+        filter_param    : { min_shared_counts: 20, n_top_genes: 2000 }    ## 基因过滤参数 { min_shared_counts: 20, n_top_genes: 2000 }

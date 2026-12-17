@@ -1,0 +1,5 @@
+x	y	method	p
+Cluster	CNV_score	Kruskal-Wallis	<2.2e-16
+
+y	Q1	Q2	Q3
+CNV_score	0.0035	0.0049	0.0066

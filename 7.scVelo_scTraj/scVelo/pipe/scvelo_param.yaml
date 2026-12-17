@@ -1,0 +1,84 @@
+ref: Ensembl
+input_file: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/Input.h5ad
+seurat_color: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/seurat_color.yaml
+scTraj_file: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/scTraj.pkl
+report: default
+analysis: [ default ]
+scvelo_param:
+    Preprocess:
+      filter_param:
+        min_shared_counts: 20
+        n_top_genes: 2000
+      moments_param:
+        n_neighbors: null
+        n_pcs: null
+      neighbors_param:
+        n_neighbors: 30
+        n_pcs: 30
+      pca_param: {}
+    cluster_gene:
+      min_corr: 0.3
+      n_genes: 100
+      top_draw: 5
+    cluster_gene_d:
+      n_genes: 100
+      top_draw: 5
+    driver_gene:
+      top_draw: 5
+    kinetics_test:
+      test_num: 100
+      top_draw: 5
+    latent_time:
+      heatmap: 15
+    n_jobs: 1
+    pic:
+      kinetic:
+        dpi: 300
+        figsize:
+          - 24
+          - 24
+        linewidth: 2
+        ncols: 5
+      phase:
+        dpi: 300
+        figsize:
+          - 12
+          - 8
+      scatter:
+        figsize:
+          - 8
+          - 6
+      velocity_graph:
+        figsize:
+          - 4
+          - 4
+    pic_velocity:
+      arrow:
+        arrow_length: 5
+        arrow_size: 3
+        figsize:
+          - 12
+          - 10
+        legend_loc: on data
+        size: 5
+      grid:
+        arrow_length: 5
+        arrow_size: 3
+        figsize:
+          - 12
+          - 10
+        legend_loc: on data
+      scTraj:
+        color_map: Blues
+        figsize:
+          - 12
+          - 10
+        legend_loc: on data
+      stream:
+        figsize:
+          - 12
+          - 10
+        legend_loc: on data
+    reduction:
+      - umap
+    

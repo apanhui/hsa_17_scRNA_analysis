@@ -1,0 +1,91 @@
+version : '4.0'
+
+# this part is used for the header section of report
+project_id : CD4T_V2
+ref_name : Ensembl_release113
+content : Homo sapiens ---- 17 scRNA-seq Differ
+
+data:
+  object : /public2/Web/report/data/191751/report/10X/GHI24110463_std_1/task/tenx120064OtizQk/cluster/obj.Rda
+  ref : /kfs/Database/pipRef/Homo_sapiens/Ensembl_release113/ref4singlecell/Ensembl
+  assay : ~
+
+sample_col : ~
+sample_name: ~
+
+cluster_col : ~
+rename_clusters : /public2/Web/report/data/191751/report/10X/GHI24110463_std_1/task/tenx120064OtizQk/cluster.json ## ~ | <new_name> : [ c1, c2, c3, ... ] ... | <.yaml> | <cluster.json>
+cluster.use : ~ ## ~ | [ c1, c2, c3, ... ] #if rename_clusters, use new name here
+
+cell.use : ~ ## <file>
+feature.use : ~ ## <file>
+
+group:
+  by_sample:
+    Non-Responder:
+        - BR3
+        - ANR1
+        - BR6
+        - ANR2
+        - ANR3
+        - ANR4
+        - ANR5
+        - ANR6
+        - ANR7
+    Responder:
+        - BR1
+        - BR2
+        - BR4
+        - BR5
+        - AR1
+        - AR2
+        - AR3
+        - AR4
+    Post-NR:
+        - ANR1
+        - ANR2
+        - ANR3
+        - ANR4
+        - ANR5
+        - ANR6
+        - ANR7
+    Post-R:
+        - AR1
+        - AR2
+        - AR3
+        - AR4
+
+differ:
+#    - [control, treatment]
+    - [Non-Responder, Responder]
+    - [Post-NR, Post-R]
+
+diff_type : "no_bulk" ##  all | no_bulk | only_bulk
+
+FindMarkers:
+  log2fc: 0.36
+  min_exp : 0
+  min.exp.logic : OR ## OR | AND | XOR
+  min_pct: 0.1
+  min.pct.logic : OR ## OR | AND | XOR
+  pvalue: 0.05
+  use.q : false
+  pseudocount.use : 0.00001
+  method: MAST
+  is.pseudobulk: TRUE
+#    wilcox | MAST | bimod | roc | t | negbinom | poisson | LR | DESeq2
+
+plots:
+  top: 5
+
+Enrichment :
+    run : TRUE
+    type : diff # nodiff | diff | updown
+    pack_kegg_map : FALSE
+
+GSEA :
+    run : FALSE
+
+GSVA :
+    run : FALSE
+

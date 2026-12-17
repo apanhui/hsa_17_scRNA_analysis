@@ -1,0 +1,2 @@
+/state/partition1/NASDATA1/software/Toolkit/miniconda/miniconda3/envs/R413/bin/Rscript /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_14/3.Diff/3.Milo/All/Seurat.R $PWD/Post-NR-vs-Post-R Post-NR Post-R
+/state/partition1/NASDATA1/software/Toolkit/miniconda/miniconda3/envs/R413/bin/Rscript /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_14/3.Diff/3.Milo/All/Seurat.R $PWD/Non-Responder-vs-Responder Non-Responder Responder

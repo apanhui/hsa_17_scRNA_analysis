@@ -1,0 +1,90 @@
+version : '2.0'
+
+project_id : CD4T-Tex-Non-Responder-vs-Responder-Var1K
+ref : /kfs/Database/pipRef/Homo_sapiens/Ensembl_release113/ref4singlecell/Ensembl
+
+species: Homo_sapiens ## Only use for report
+
+methods: [ monocle2 ]
+
+obj_file: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_14/5.scTraj/CD4/Non-Responder-vs-Responder/obj.Rda
+
+monocle2:
+  feature_use: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_14/5.scTraj/CD4/Non-Responder-vs-Responder/var1k.glist
+  feature_method: ~  ## default  # One of "default", "Seurat", "monocle2". Only work when 'features_use' is '~'
+  nfeatures: ~  ## 2000  # Seurat's FindVariableFeatures
+  mean_expression: ~  ## 0.1   # monocle2's dispersionTable
+  dispersion_empirical: ~  ## 1
+  root_state: 4 ## 1
+  rename_state: ~ ## [ xxx, yyy, zzz, ... ]
+  analyse:
+    - run_monocle
+    - diff_state
+    - diff_pseudotime
+    - diff_branch
+  diff_branch:
+    thres: ~ ## 1e-7
+    use.q: ~ ## true
+  diff_pseudotime:
+    thres: ~ ## 1e-7
+    use.q: ~ ## true
+  diff_state:
+    thres: ~ ## 1e-7
+    use.q: ~ ## true
+
+paga: ~
+
+monocle3: ~
+
+slingshot: ~
+
+cytotrace: ~
+
+##########################################################################
+### For subsample ########################################################
+##########################################################################
+
+# 'subsample' currently only support monocle2, paga, cytotrace
+
+subsample:
+  run: FALSE
+  cluster_col: [ Clusters, Samples ]
+  n_expect: ~ ## 15000
+  beta: ~ ## 1
+  threshold: ~ ## 100
+  method: ~ ## "knnSample" ## One of randomSample | knnSample | knnAggregate
+  round: ~ ## FALSE
+
+##########################################################################
+### For rename and subset ################################################
+##########################################################################
+
+rename:
+  sample:
+    rename_map: ~  ## new_name: old_name
+    colors: ~  ## name: #000000
+  cluster:
+    rename_map: ~
+    colors: ~
+    set.ident: TRUE
+  group:
+    rename_map: ~
+    colors: ~
+
+subset:
+  cells_use: ~
+  cells_exclude: ~
+  features_use: ~
+  features_exclude: ~
+  Samples:
+    include: ~
+    exclude: ~
+  Groups: 
+    include: ~
+    exclude: ~
+  Clusters:
+    include: ~
+    exclude: ~
+assay: "RNA"
+scale.data: FALSE
+misc.counts: FALSE

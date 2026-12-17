@@ -1,0 +1,17 @@
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/BR1 BR1 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/BR1 0.0779482
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/BR2 BR2 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/BR2 0.1053386
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/BR3 BR3 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/BR3 0.1051486
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/BR4 BR4 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/BR4 0.0664798
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/BR5 BR5 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/BR5 0.0193674
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/BR6 BR6 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/BR6 0.0676806
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/AR1 AR1 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/AR1 0.0485362
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/AR2 AR2 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/AR2 0.0899562
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/AR3 AR3 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/AR3 0.063113
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/AR4 AR4 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/AR4 0.0641922
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR1 ANR1 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR1 0.0744826
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR2 ANR2 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR2 0.068015
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR3 ANR3 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR3 0.0761622
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR4 ANR4 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR4 0.0381242
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR5 ANR5 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR5 0.055171
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR6 ANR6 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR6 0.0374174
+miniconda/miniconda3/envs/R432/bin/Rscript Doublet.R pipe_out/2.Seurat/rawdata/ANR7 ANR7 Seurat_lib.R pipe_out/2.Seurat/doubletfinder/ANR7 0.0317858

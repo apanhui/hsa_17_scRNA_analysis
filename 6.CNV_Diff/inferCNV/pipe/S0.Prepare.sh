@@ -1,0 +1,3 @@
+/Bio/bin/perl /Bio/Bin/pipeline/InferCNV/develop/lib/Prepare/order_gene.pl -gtf /kfs/Database/pipRef/Homo_sapiens/Ensembl_release113/ref4singlecell/Ensembl/genes/genes.gtf -chr /Bio/Bin/pipeline/InferCNV/v1.3/lib/Prepare/chr.list -o /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_19/4.inferCNV/pipe/0.Prepare/gene_order.txt
+/Bio/Bin/pipeline/InferCNV/dev/Rsc4 /Bio/Bin/pipeline/InferCNV/develop/lib/Prepare/GD_subsetObj.R /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_19/4.inferCNV/pipe/0.Prepare/subsetObj.yml
+/Bio/Bin/pipeline/InferCNV/dev/Rsc4 /Bio/Bin/pipeline/InferCNV/develop/lib/Prepare/GD_refresh.R /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_19/4.inferCNV/pipe/0.Prepare/refresh.yml

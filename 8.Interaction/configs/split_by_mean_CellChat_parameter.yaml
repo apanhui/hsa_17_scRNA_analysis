@@ -1,0 +1,86 @@
+---
+CellChat:
+  database: human
+  diff:
+    -
+      - Responder
+      - Non-Responder
+    -
+      - Post-R
+      - Post-NR
+  pvalue: 0.05
+  rename: name
+  select_commun:
+    pairs: ~
+CellPhoneDB:
+  database: Homo_sapiens
+  database_path: /state/partition1/NASDATA1/pipeline/SingleCell_Collections/SubPipe/Cell_interaction/v3.2/database/Homo_sapiens.zip
+  db_id_type: ensembl
+  diff:
+    -
+      - Responder
+      - Non-Responder
+    -
+      - Post-R
+      - Post-NR
+  pvalue: 0.05
+  rename: ~
+  samples: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/1.CellPhoneDB/1.sample/sample.list
+  select_commun:
+    pairs: ~
+Nichenet:
+  cluster_pair: ~
+  ko: ~
+  ref: ~
+brief_outname: GHI24110463_sup_32-split_by_mean-Cell_interaction-brief_result
+cell.use: ~
+cluster:
+  col_name: seurat_clusters
+  rename: ~
+  use: ~
+data:
+  assay: ~
+datatype: RNA
+features:
+  rename: name
+object: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/obj.Rda
+outname: GHI24110463_sup_32-split_by_mean-Cell_interaction-result
+project_id: GHI24110463_sup_32-split_by_mean
+sample:
+  col_name: orig.ident
+  group:
+    Non-Responder:
+      - BR3
+      - ANR1
+      - BR6
+      - ANR2
+      - ANR3
+      - ANR4
+      - ANR5
+      - ANR6
+      - ANR7
+    Post-NR:
+      - ANR1
+      - ANR2
+      - ANR3
+      - ANR4
+      - ANR5
+      - ANR6
+      - ANR7
+    Post-R:
+      - AR1
+      - AR2
+      - AR3
+      - AR4
+    Responder:
+      - BR1
+      - BR2
+      - BR4
+      - BR5
+      - AR1
+      - AR2
+      - AR3
+      - AR4
+samples: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_32/2.interaction/split_by_mean/pipe/1.CellPhoneDB/1.sample/sample.list
+spatial: ~
+version: 3.2

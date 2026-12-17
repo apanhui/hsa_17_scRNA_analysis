@@ -1,0 +1,6 @@
+assay: "RNA"
+cluster_col: [ "seurat_clusters" ]
+n_expect: 10000 
+beta: 0
+threshold: 100
+method: "knnSample" ### randomSample | knnSample | knnAggregate

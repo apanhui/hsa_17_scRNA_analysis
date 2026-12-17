@@ -1,0 +1,57 @@
+loom_file :
+  BR1 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/BR1/BR1.loom
+  BR2 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/BR2/BR2.loom
+  BR3 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/BR3/BR3.loom
+  BR4 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/BR4/BR4.loom
+  BR5 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/BR5/BR5.loom
+  BR6 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/BR6/BR6.loom
+  AR1 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/AR1/AR1.loom
+  AR2 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/AR2/AR2.loom
+  AR3 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/AR3/AR3.loom
+  AR4 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/AR4/AR4.loom
+  ANR1 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR1/ANR1.loom
+  ANR2 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR2/ANR2.loom
+  ANR3 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR3/ANR3.loom
+  ANR4 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR4/ANR4.loom
+  ANR5 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR5/ANR5.loom
+  ANR6 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR6/ANR6.loom
+  ANR7 : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/ANR7/ANR7.loom
+scTraj_file :
+  Monocle2 : [ dim, /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_15/5.scTraj/CD4/Non-Responder-vs-Responder/pipe/1.trajectory/monocle2/Trajectory.cell.data.xls ]
+object_file : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/obj.Rda
+assay : RNA
+sample_col : orig.ident
+cluster_col : seurat_clusters
+rename :
+  cluster: ~
+  sample: ~
+  
+subset :
+  cell_exclude: ~
+  cell_use: ~
+  cluster_exclude: ~
+  cluster_use: ~
+  feature_exclude: ~
+  feature_use: ~
+  sample_exclude: ~
+  sample_use:
+    - BR1
+    - BR2
+    - BR3
+    - BR4
+    - BR5
+    - BR6
+    - AR1
+    - AR2
+    - AR3
+    - AR4
+    - ANR1
+    - ANR2
+    - ANR3
+    - ANR4
+    - ANR5
+    - ANR6
+    - ANR7
+  
+splice_file : /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/splice.h5ad
+seurat_color: /kfs2/Bio/Project/yfchen/GHI24110463/GHI24110463_sup_21/2.sup15/CD4/Non-Responder-vs-Responder/pipe/1.prepare/seurat_color.yaml
